@@ -31,6 +31,10 @@ Repo ini berisi alat, aturan, dan satu contoh video (`src/Harta-Lupa-Dihitung/`)
 ffmpeg -hide_banner -filters | grep whisper
 # harus muncul:  whisper  A->A  Transcribe audio using whisper.cpp.
 ```
+**Windows (Powershell):**
+```bash
+ffmpeg -hide_banner -filters | Select-String "whisper"
+```
 
 ## 2. Setup pertama kali
 
