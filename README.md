@@ -50,11 +50,16 @@ cd kreator-konten-edukasi
 # 3
 npm install                              # wajib, sekali (dan setiap package.json berubah)
 ```
+Lalu lanjut sesuai OS anda
 ```bash
 # 4 | di GIT BASH atau di LINUX
 bash tools/whisper/download-model.sh     # model Whisper ~466 MB, sekali saja
+```
+```bash
 # 4 | di WINDOWS COMMAND PROMPT (CMD)
 tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
+```
+```bash
 # 4 | di WINDOWS POWERSHELL
 .\tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
 ```
