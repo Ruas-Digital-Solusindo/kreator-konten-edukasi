@@ -43,10 +43,20 @@ ffmpeg -hide_banner -filters | findstr "whisper"
 ## 2. Setup pertama kali
 
 ```bash
+# 1
 git clone https://github.com/Ruas-Digital-Solusindo/kreator-konten-edukasi.git
+# 2
 cd kreator-konten-edukasi
+# 3
 npm install                              # wajib, sekali (dan setiap package.json berubah)
+```
+```bash
+# 4 | di GIT BASH atau di LINUX
 bash tools/whisper/download-model.sh     # model Whisper ~466 MB, sekali saja
+# 4 | di WINDOWS COMMAND PROMPT (CMD)
+tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
+# 4 | di WINDOWS POWERSHELL
+.\tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
 ```
 
 `git clone` membuat folder `kreator-konten-edukasi`. Semua perintah di README dan `AGENTS.md` dijalankan dari **folder utama repo** itu (folder yang berisi `package.json`). Nama foldernya boleh diganti sesuka Anda; tidak ada script yang bergantung pada nama folder.
