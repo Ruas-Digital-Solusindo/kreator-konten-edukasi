@@ -69,7 +69,7 @@ tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
 Di Windows, jalankan perintah `bash ...` dari **Git Bash** (atau terminal yang punya `bash`).
 
 
-## 3. Menjalankan
+## 3. Menjalankan dengan mode develpment (preview) - ini tidak harus - kita bisa langsung lanjut nomor 4.
 
 ```bash
 npm run dev                # buka Remotion Studio (preview & edit) di browser - INI TIDAK HARUS - kamu bisa langsung ke "Membuat Video Baru"
