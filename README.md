@@ -11,38 +11,65 @@ Repo ini berisi alat, aturan, dan satu contoh video (`src/Harta-Lupa-Dihitung/`)
 
 ## 1. Yang perlu dipasang di komputer (di luar repo)
 
-| Aplikasi | Wajib? | Untuk apa | Cara pasang (Windows) |
-|---|---|---|---|
-| **Node.js 22 LTS** (atau 20.19+ / 24+) | Wajib | Menjalankan Remotion | `winget install OpenJS.NodeJS.LTS` atau [nodejs.org](https://nodejs.org) |
-| **Git** (termasuk **Git Bash**) | Wajib | Clone repo, menjalankan script `.sh` di `tools/` | `winget install Git.Git` |
-| **FFmpeg 8+ dengan filter `whisper`** | Wajib | Mengukur detik narasi, membuat versi share, cek thumbnail | `winget install Gyan.FFmpeg` (build *full* sudah berisi whisper) |
-| Koneksi internet saat render pertama | Sekali | Remotion mengunduh Chrome Headless Shell otomatis | - |
+| Aplikasi | Wajib? | Untuk apa | Cara pasang (Windows) | Cara pasang (Linux / macOS) |
+|---|---|---|---|---|
+| **Node.js 22 LTS** (atau 20.19+ / 24+) | Wajib | Menjalankan Remotion | `winget install OpenJS.NodeJS.LTS` atau [nodejs.org](https://nodejs.org) | Package manager / nvm / [nodejs.org](https://nodejs.org) |
+| **Git** (termasuk **Git Bash**) | Wajib | Clone repo, menjalankan script `.sh` di `tools/` | `winget install Git.Git` | Bawaan atau package manager (`apt` / `brew`) |
+| **FFmpeg 8+ dengan filter `whisper`** | Wajib | Mengukur detik narasi, membuat versi share, cek thumbnail | Build **full** (bukan *essentials*), mis. `winget install Gyan.FFmpeg.Full` atau ekstrak ZIP `full` ke `C:\ffmpeg\bin` lalu masukkan ke `Path` | Build FFmpeg 8+ dengan `--enable-whisper` |
+| Koneksi internet saat render pertama | Sekali | Remotion mengunduh Chrome Headless Shell otomatis | - | - |
 
-Cek FFmpeg sudah benar:
+### Catatan penting untuk pengguna Windows
+
+* **Gunakan PowerShell / CMD asli Windows (bukan terminal MSYS2/UCRT64) untuk `winget`:** Menjalankan `winget` lewat terminal MSYS2/UCRT64 sering gagal (`Segmentation fault` atau keluar diam-diam). Jika `winget` masih bermasalah di Windows, unduh paket ZIP FFmpeg build **full** dari [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds), ekstrak ke `C:\ffmpeg` (pastikan `C:\ffmpeg\bin\ffmpeg.exe` ada), lalu tambahkan `C:\ffmpeg\bin` ke **System `Path`** Windows dan buka ulang terminal.
+* **Pilih build FFmpeg `full` (bukan `essentials`):** Filter `whisper` (`whisper.cpp`) hanya tersedia pada build yang menyertakannya.
+
+### Cek FFmpeg sudah mendukung `whisper`
+
+**Linux / macOS / Git Bash:**
 
 ```bash
 ffmpeg -hide_banner -filters | grep whisper
 # harus muncul:  whisper  A->A  Transcribe audio using whisper.cpp.
 ```
-
-macOS / Linux juga bisa (Node, Git, FFmpeg dari Homebrew/apt), asalkan FFmpeg versi 8+ yang dibangun dengan `--enable-whisper`. Font **Segoe UI** dan emoji Windows dipakai di desain, jadi tampilan di Mac/Linux bisa sedikit berbeda.
-
-Tidak perlu Python. Whisper berjalan lewat FFmpeg.
+**Windows Powershell:**
+```bash
+ffmpeg -hide_banner -filters | Select-String "whisper"
+```
+**Windows Command Prompt (CMD):**
+```bash
+ffmpeg -hide_banner -filters | findstr "whisper"
+```
 
 ## 2. Setup pertama kali
 
 ```bash
+# 1
 git clone https://github.com/Ruas-Digital-Solusindo/kreator-konten-edukasi.git
+# 2
 cd kreator-konten-edukasi
+# 3
 npm install                              # wajib, sekali (dan setiap package.json berubah)
+```
+Lalu lanjut sesuai OS anda
+```bash
+# 4 | di GIT BASH atau di LINUX
 bash tools/whisper/download-model.sh     # model Whisper ~466 MB, sekali saja
+```
+```bash
+# 4 | di WINDOWS COMMAND PROMPT (CMD)
+tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
+```
+```bash
+# 4 | di WINDOWS POWERSHELL
+.\tools\whisper\download-model.bat     # model Whisper ~466 MB, sekali saja
 ```
 
 `git clone` membuat folder `kreator-konten-edukasi`. Semua perintah di README dan `AGENTS.md` dijalankan dari **folder utama repo** itu (folder yang berisi `package.json`). Nama foldernya boleh diganti sesuka Anda; tidak ada script yang bergantung pada nama folder.
 
 Di Windows, jalankan perintah `bash ...` dari **Git Bash** (atau terminal yang punya `bash`).
 
-## 3. Menjalankan
+
+## 3. Menjalankan dengan mode develpment (preview) - ini tidak harus - kita bisa langsung lanjut nomor 4.
 
 ```bash
 npm run dev                # buka Remotion Studio (preview & edit) di browser - INI TIDAK HARUS - kamu bisa langsung ke "Membuat Video Baru"
